@@ -1,11 +1,13 @@
 from flask import Flask, request
 import RPi.GPIO as GPIO
+import atexit
 
 app = Flask(__name__)
 
 LED = 8
 GPIO.setmode(GPIO.BOARD)
 GPIO.setup(LED, GPIO.OUT, initial=GPIO.LOW)
+atexit.register(GPIO.cleanup)
 
 def set_led(state):
     if state == "on":
@@ -25,11 +27,6 @@ def led_path(state):
 def led_query():
     state = request.args.get("state", "error")
     return set_led(state)
-
-@app.route("/gpio/cleanup")
-def gpio_cleanup():
-    GPIO.cleanup()
-    return "GPIO cleanup"
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
