@@ -36,5 +36,5 @@ try:
         time.sleep(0.5)
 except KeyboardInterrupt:
     pass
-
-GPIO.cleanup()
+finally:
+    GPIO.cleanup()

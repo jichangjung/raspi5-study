@@ -18,6 +18,6 @@ try:
         time.sleep(0.5)
 except KeyboardInterrupt:
     pass
-
-pwm.stop()
-GPIO.cleanup()
+finally:
+    pwm.stop()
+    GPIO.cleanup()

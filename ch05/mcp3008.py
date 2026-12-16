@@ -17,5 +17,5 @@ try:
         time.sleep(0.3)
 except KeyboardInterrupt:
     pass
-
-spi.close()
+finally:
+    spi.close()
