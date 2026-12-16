@@ -17,7 +17,7 @@ def set_led(state):
         GPIO.output(LED, GPIO.LOW)
         return "LED OFF"
     else:
-        return "error: on 또는 off만 됩니다"
+        return "error: on 또는 off만 됩니다", 400
 
 @app.route("/led/<state>")
 def led_path(state):
