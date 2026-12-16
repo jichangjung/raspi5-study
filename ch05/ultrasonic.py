@@ -19,10 +19,16 @@ try:
 
         start = time.time()
         end = start
-        while GPIO.input(ECHO) == GPIO.LOW:
+        timeout = start + 0.1
+        while GPIO.input(ECHO) == GPIO.LOW and start < timeout:
             start = time.time()
-        while GPIO.input(ECHO) == GPIO.HIGH:
+        while GPIO.input(ECHO) == GPIO.HIGH and end < timeout:
             end = time.time()
+
+        if start >= timeout or end >= timeout:
+            print("측정 실패 (에코 신호 없음)")
+            time.sleep(0.5)
+            continue
 
         duration = end - start
         distance = duration * 34300 / 2
